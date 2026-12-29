@@ -20,7 +20,19 @@ public class CatalogoKits {
 	public Kit buscarKit(String codigo) {
 		return kits.get(codigo);
 	}
+
+	public boolean eliminarKit(String codigo) {
+		return kits.remove(codigo) != null;
+	}
 	
-	
+	public void listarKits() {
+		if(kits.isEmpty()) {
+			System.out.println("No hay ningún kit registrado");
+		}else {
+			for(Kit kit : kits.values()){
+				kit.mostrarDatos();
+			}
+		}
+	}
 	
 }
