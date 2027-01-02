@@ -13,6 +13,7 @@ public class MenuPrincipal {
 				System.out.println();
 				
 				switch(opcion) {
+				//--------------------------------------------------------------------------------------------------------//
 				case 1:		
 					try {
 						System.out.println("--- Registrar Articulo ---");
@@ -22,7 +23,6 @@ public class MenuPrincipal {
 						teclado.nextLine();
 						System.out.print("Ingrese la descripción del artículo: ");
 						String descripcion = teclado.nextLine();
-						
 						double costo = 0;
 						boolean costoValido = false;
 						do {
@@ -54,15 +54,57 @@ public class MenuPrincipal {
 					}catch(IllegalArgumentException e) {	
 						System.out.println(e.getMessage());
 					}
-					
-					
 					System.out.println();
 					break;
+				//--------------------------------------------------------------------------------------------------------//
 				case 2:
-					System.out.println("2 - Buscar Articulo");
+					System.out.println("--- Buscar Artículo ---");
+					System.out.println();
+					System.out.print("Ingrese el código del artículo: ");
+					String codigo = teclado.next();
+					System.out.println();					
+					Articulo articulo = catalogo.buscarArticulo(codigo);
+					if(articulo != null) {
+						System.out.println("Datos del artículo");
+						articulo.mostrarDatos();
+					}else {
+						System.out.println("El código no coincide con ningún artículo existente");
+						System.out.println();
+					}
 					break;
+				//--------------------------------------------------------------------------------------------------------//
 				case 3:
-					System.out.println("3 - Modificar Articulo");
+					System.out.println("--- Modificar Articulo ---");
+					System.out.println();
+					System.out.print("Ingrese el código del artículo: ");
+					String codigo1 = teclado.next();
+					System.out.println();
+					Articulo articulo1 = catalogo.buscarArticulo(codigo1);
+					
+					if(articulo1 != null) {
+						System.out.println("Artículo "+codigo1);
+						System.out.print(" 1 - Modificar costo \n 2 - Modificar descripción \n 3 - Modificar código original \n 4 - Volver \n\n Ingrese un número: ");
+						int opcion1;
+						opcion1 = teclado.nextInt();
+						switch(opcion1) {
+						case 1:
+							System.out.println("- Modificar costo -");
+							break;
+						case 2:
+							System.out.println("- Modificar descripción -");
+							break;
+						case 3:
+							System.out.println("- Modificar código original -");
+							break;
+						case 4:
+							System.out.println("VOLVER");
+							break;
+						default:
+							System.out.println("Ingrese una opción válida");
+						
+						}
+					}
+
 					break;
 				case 4:
 					System.out.println("4 - Eliminar Articulo");
