@@ -86,25 +86,45 @@ public class MenuPrincipal {
 						System.out.print(" 1 - Modificar costo \n 2 - Modificar descripción \n 3 - Modificar código original \n 4 - Volver \n\n Ingrese un número: ");
 						int opcion1;
 						opcion1 = teclado.nextInt();
-						switch(opcion1) {
-						case 1:
-							System.out.println("- Modificar costo -");
-							break;
-						case 2:
-							System.out.println("- Modificar descripción -");
-							break;
-						case 3:
-							System.out.println("- Modificar código original -");
-							break;
-						case 4:
-							System.out.println("VOLVER");
-							break;
-						default:
-							System.out.println("Ingrese una opción válida");
-						
-						}
+						do {
+							switch(opcion1) {
+							case 1:
+								System.out.println("- Modificar costo -");
+								break;
+							case 2:
+								System.out.println("- Modificar descripción -");
+								break;
+							case 3:
+								System.out.println("- Modificar código original -");
+								break;
+							case 4:
+								System.out.println("VOLVER");
+								break;
+							default:
+								System.out.println("Ingrese una opción válida");
+							}
+						}while(opcion1 != 4);
+					}else {
+						System.out.println("El código no coincide con ningún artículo existente");
 					}
 
+					
+					
+					
+					
+					
+					
+					
+					
+					
+		
+					
+					
+					
+					
+					
+					
+					
 					break;
 				case 4:
 					System.out.println("4 - Eliminar Articulo");
